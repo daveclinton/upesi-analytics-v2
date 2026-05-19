@@ -22,9 +22,7 @@ import * as themeModule from '@apache-superset/core/theme';
 import { Loading } from '.';
 
 // Mock the bundled loading asset as a URL, matching GIF/PNG imports.
-jest.mock('../assets', () => ({
-  Loading: '/static/assets/loading.gif',
-}));
+jest.mock('../assets/images/loading.gif', () => '/static/assets/loading.gif');
 
 const mockUseTheme = jest.fn();
 

@@ -125,17 +125,16 @@
     {% block body %}
       <div id="app" data-bootstrap="{{ bootstrap_data }}">
         {% set tokens = theme_tokens | default({}) %}
-        {% set spinner_style = "width: 70px; height: auto; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);" %}
+        {% set spinner_style = "width: 96px; height: auto; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);" %}
 
         {% if spinner_svg %}
-          <!-- Inline SVG: Either custom theme SVG or default spinner -->
+          <!-- Inline SVG from theme -->
           <div style="{{ spinner_style }}">
             {{ spinner_svg | safe }}
           </div>
-        {% elif tokens.get('brandSpinnerUrl') %}
-          <!-- Custom URL from theme -->
+        {% elif spinner_url %}
           <img
-            src="{{ tokens.brandSpinnerUrl }}"
+            src="{{ '' if spinner_url.startswith('http') else assets_prefix }}{{ spinner_url }}"
             alt=""
             aria-label="Loading"
             style="{{ spinner_style }}"

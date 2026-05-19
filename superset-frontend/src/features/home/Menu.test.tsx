@@ -339,8 +339,8 @@ test('should render the theme app name in the brand when configured', async () =
   expect(
     await screen.findByRole('img', { name: 'Upesi Analytics' }),
   ).toBeInTheDocument();
-  expect(screen.getByText('upesi')).toBeInTheDocument();
-  expect(screen.getByText('ANALYTICS')).toBeInTheDocument();
+  expect(screen.getByText('Upesi')).toBeInTheDocument();
+  expect(screen.getByText('Analytics')).toBeInTheDocument();
 });
 
 test('should render the environment tag', async () => {

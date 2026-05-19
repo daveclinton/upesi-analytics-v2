@@ -21,7 +21,7 @@ import cls from 'classnames';
 import type { ComponentType } from 'react';
 import { t } from '@apache-superset/core/translation';
 import { styled, useTheme } from '@apache-superset/core/theme';
-import { Loading as DefaultLoader } from '../assets';
+import DefaultLoader from '../assets/images/loading.gif';
 import type { LoadingProps, SizeOption } from './types';
 
 const SIZE_MAP: Record<SizeOption, string> = {

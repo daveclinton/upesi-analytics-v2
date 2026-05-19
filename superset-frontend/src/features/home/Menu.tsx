@@ -169,19 +169,23 @@ const StyledBrandLink = styled(Typography.Link)`
   `}
 `;
 
-const StyledLogo = styled.svg`
+const StyledLogo = styled.span`
   ${({ theme }) => css`
-    color: ${theme.colorText};
-    display: block;
+    align-items: center;
+    color: ${theme.colorTextSecondary};
+    display: inline-flex;
+    font-size: ${theme.fontSizeXL * 1.5}px;
+    font-weight: ${theme.fontWeightStrong};
     height: ${theme.sizeUnit * 11}px;
-    width: ${theme.sizeUnit * 25}px;
+    letter-spacing: 0;
+    line-height: 1;
+    max-width: ${theme.sizeUnit * 72}px;
+    overflow: hidden;
+    white-space: nowrap;
 
-    .logo-stroke {
-      stroke: currentColor;
-    }
-
-    .logo-fill {
-      fill: currentColor;
+    .logo-highlight {
+      color: ${theme.colorPrimary};
+      margin-left: ${theme.sizeUnit}px;
     }
   `}
 `;
@@ -313,61 +317,12 @@ export function Menu({
     const appName = theme.brandAppName || brand.alt;
     const { primary, secondary } = getBrandLogoText(appName);
     const logo = (
-      <StyledLogo
-        viewBox="0 0 500 220"
-        role="img"
-        aria-label={appName}
-        focusable="false"
-      >
-        <title>{appName}</title>
-        <rect
-          x="10"
-          y="10"
-          width="480"
-          height="200"
-          rx="5"
-          ry="5"
-          fill="none"
-          className="logo-stroke"
-          strokeWidth="3"
-        />
-        <text
-          x="250"
-          y="102"
-          fontFamily="Georgia, 'Times New Roman', serif"
-          fontSize="62"
-          fontWeight="400"
-          letterSpacing="4"
-          className="logo-fill"
-          textAnchor="middle"
-          dominantBaseline="middle"
-        >
-          {primary.toLowerCase()}
-        </text>
+      <StyledLogo role="img" aria-label={appName}>
+        <span aria-hidden="true">{primary}</span>
         {secondary && (
-          <>
-            <line
-              x1="50"
-              y1="128"
-              x2="450"
-              y2="128"
-              className="logo-stroke"
-              strokeWidth="1"
-            />
-            <text
-              x="250"
-              y="162"
-              fontFamily="Georgia, 'Times New Roman', serif"
-              fontSize="17"
-              fontWeight="400"
-              letterSpacing="8"
-              className="logo-fill"
-              textAnchor="middle"
-              dominantBaseline="middle"
-            >
-              {secondary.toUpperCase()}
-            </text>
-          </>
+          <span aria-hidden="true" className="logo-highlight">
+            {secondary}
+          </span>
         )}
       </StyledLogo>
     );

@@ -406,34 +406,9 @@ def get_theme_bootstrap_data() -> dict[str, Any]:
     }
 
 
-def get_default_spinner_svg() -> str | None:
-    """
-    Load and cache the default spinner SVG content from frontend assets.
-
-    Returns:
-        str | None: SVG content as string, or None if file not found
-    """
-    try:
-        # Path to frontend source SVG file (used by both frontend and backend)
-        svg_path = os.path.join(
-            os.path.dirname(__file__),
-            "..",
-            "..",
-            "superset-frontend",
-            "packages",
-            "superset-ui-core",
-            "src",
-            "components",
-            "assets",
-            "images",
-            "loading.svg",
-        )
-
-        with open(svg_path, "r", encoding="utf-8") as f:
-            return f.read().strip()
-    except (FileNotFoundError, OSError, UnicodeDecodeError) as e:
-        logger.warning("Could not load default spinner SVG: %s", e)
-        return None
+def get_default_spinner_url() -> str:
+    """Return the default loading spinner asset path."""
+    return "/static/assets/images/loading.gif"
 
 
 @cache_manager.cache.memoize(timeout=60)
@@ -628,14 +603,16 @@ def get_spa_template_context(
     # Use the direct reference to ensure we get the modified token dict
     theme_tokens = default_theme.get("token", {}) if default_theme else {}
 
-    # Determine spinner content with precedence: theme SVG > theme URL > default SVG
+    # Determine spinner content with precedence: theme SVG > theme URL > default URL
     spinner_svg = None
+    spinner_url = None
     if theme_tokens.get("brandSpinnerSvg"):
         # Use custom SVG from theme
         spinner_svg = theme_tokens["brandSpinnerSvg"]
-    elif not theme_tokens.get("brandSpinnerUrl"):
-        # No custom URL either, use default SVG
-        spinner_svg = get_default_spinner_svg()
+    elif theme_tokens.get("brandSpinnerUrl"):
+        spinner_url = theme_tokens["brandSpinnerUrl"]
+    else:
+        spinner_url = get_default_spinner_url()
 
     # Determine default title using the (potentially updated) brandAppName
     default_title = theme_tokens.get("brandAppName", "Superset")
@@ -652,6 +629,7 @@ def get_spa_template_context(
         "theme_tokens": theme_tokens,
         "dark_theme_bg": dark_theme_bg,
         "spinner_svg": spinner_svg,
+        "spinner_url": spinner_url,
         "default_title": default_title,
         **template_kwargs,
     }
