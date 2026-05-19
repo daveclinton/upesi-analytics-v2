@@ -18,15 +18,16 @@
  */
 
 import cls from 'classnames';
+import type { ComponentType } from 'react';
 import { t } from '@apache-superset/core/translation';
 import { styled, useTheme } from '@apache-superset/core/theme';
-import { Loading as LoaderSvg } from '../assets';
+import { Loading as DefaultLoader } from '../assets';
 import type { LoadingProps, SizeOption } from './types';
 
 const SIZE_MAP: Record<SizeOption, string> = {
-  s: '40px',
-  m: '70px',
-  l: '100px',
+  s: '56px',
+  m: '96px',
+  l: '136px',
 };
 
 const LoaderWrapper = styled.div<{
@@ -78,7 +79,7 @@ export function Loading({
 
   // Render spinner content
   const renderSpinner = () => {
-    // Precedence: explicit image prop > brandSpinnerSvg > brandSpinnerUrl > default SVG
+    // Precedence: explicit image prop > brandSpinnerSvg > brandSpinnerUrl > default asset
     if (image) {
       return <img src={image} alt={`${t('Loading')}...`} />;
     }
@@ -89,8 +90,12 @@ export function Loading({
     if (theme.brandSpinnerUrl) {
       return <img src={theme.brandSpinnerUrl} alt={`${t('Loading')}...`} />;
     }
-    // Default: use the imported SVG component
-    return <LoaderSvg />;
+    if (typeof DefaultLoader === 'string') {
+      return <img src={DefaultLoader} alt={`${t('Loading')}...`} />;
+    }
+
+    const LoaderComponent = DefaultLoader as ComponentType;
+    return <LoaderComponent />;
   };
 
   return (

@@ -21,9 +21,9 @@ import { render, screen } from '@superset-ui/core/spec';
 import * as themeModule from '@apache-superset/core/theme';
 import { Loading } from '.';
 
-// Mock the loading SVG import since it's a file stub in tests
+// Mock the bundled loading asset as a URL, matching GIF/PNG imports.
 jest.mock('../assets', () => ({
-  Loading: () => <svg data-test="default-loading-svg" />,
+  Loading: '/static/assets/loading.gif',
 }));
 
 const mockUseTheme = jest.fn();
@@ -43,10 +43,10 @@ test('uses default spinner when no theme spinner configured', () => {
   render(<Loading />);
   const loading = screen.getByRole('status');
   expect(loading).toBeInTheDocument();
-  // Now renders SVG component instead of img with src
-  expect(
-    loading.querySelector('[data-test="default-loading-svg"]'),
-  ).toBeInTheDocument();
+  expect(loading.querySelector('img')).toHaveAttribute(
+    'src',
+    '/static/assets/loading.gif',
+  );
 });
 
 test('uses brandSpinnerUrl from theme when configured', () => {

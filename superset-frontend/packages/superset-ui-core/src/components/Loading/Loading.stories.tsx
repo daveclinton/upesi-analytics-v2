@@ -85,7 +85,7 @@ export const SizeAndOpacityShowcase = () => (
         <>
           <div key={`${size}-label`} style={{ fontWeight: 'bold' }}>
             {size.toUpperCase()} (
-            {size === 's' ? '40px' : size === 'm' ? '70px' : '100px'})
+            {size === 's' ? '56px' : size === 'm' ? '96px' : '136px'})
           </div>
           <div
             key={`${size}-normal`}
@@ -238,7 +238,7 @@ InteractiveLoading.argTypes = {
   size: {
     control: { type: 'select' },
     options: SIZES,
-    description: 'Size of the spinner: s (40px), m (70px), or l (100px).',
+    description: 'Size of the spinner: s (56px), m (96px), or l (136px).',
   },
   muted: {
     control: { type: 'boolean' },
@@ -287,7 +287,7 @@ InteractiveLoading.parameters = {
         {sizes.map(size => (
           <React.Fragment key={size}>
             <div style={{ fontWeight: 'bold' }}>
-              {size.toUpperCase()} ({size === 's' ? '40px' : size === 'm' ? '70px' : '100px'})
+              {size.toUpperCase()} ({size === 's' ? '56px' : size === 'm' ? '96px' : '136px'})
             </div>
             <div style={{ textAlign: 'center', padding: 10, border: '1px solid #eee' }}>
               <Loading size={size} position="normal" />
