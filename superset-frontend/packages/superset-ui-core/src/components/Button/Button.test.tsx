@@ -62,41 +62,41 @@ test('secondary button renders without errors', () => {
 
 test('getSecondaryButtonStyle uses fallback tokens when custom tokens not set', () => {
   const mockTheme = {
-    colorPrimary: '#2893B3',
-    colorPrimaryBg: '#e6f4f7',
-    colorPrimaryBgHover: '#cce9ef',
-    colorPrimaryBorder: '#99d3df',
+    colorPrimary: '#f8b26a',
+    colorPrimaryBg: '#fff4e8',
+    colorPrimaryBgHover: '#fde7cc',
+    colorPrimaryBorder: '#f7cf9e',
   } as SupersetTheme;
 
   const styles = getSecondaryButtonStyle(mockTheme);
 
   // Default state uses inline styles (no !important needed)
-  expect(styles.color).toBe('#2893B3');
-  expect(styles.backgroundColor).toBe('#e6f4f7');
+  expect(styles.color).toBe('#f8b26a');
+  expect(styles.backgroundColor).toBe('#fff4e8');
   expect(styles.borderColor).toBe('transparent');
 });
 
 test('getSecondaryButtonHoverStyles uses fallback tokens when custom tokens not set', () => {
   const mockTheme = {
-    colorPrimary: '#2893B3',
-    colorPrimaryBg: '#e6f4f7',
-    colorPrimaryBgHover: '#cce9ef',
-    colorPrimaryBorder: '#99d3df',
+    colorPrimary: '#f8b26a',
+    colorPrimaryBg: '#fff4e8',
+    colorPrimaryBgHover: '#fde7cc',
+    colorPrimaryBorder: '#f7cf9e',
   } as SupersetTheme;
 
   const hoverStyles = getSecondaryButtonHoverStyles(mockTheme);
 
   // Hover/active states use CSS with !important for specificity
-  expect(hoverStyles['&:hover'].backgroundColor).toBe('#cce9ef !important');
-  expect(hoverStyles['&:active'].backgroundColor).toBe('#99d3df !important');
+  expect(hoverStyles['&:hover'].backgroundColor).toBe('#fde7cc !important');
+  expect(hoverStyles['&:active'].backgroundColor).toBe('#f7cf9e !important');
 });
 
 test('getSecondaryButtonStyle uses custom tokens when provided', () => {
   const mockTheme = {
-    colorPrimary: '#2893B3',
-    colorPrimaryBg: '#e6f4f7',
-    colorPrimaryBgHover: '#cce9ef',
-    colorPrimaryBorder: '#99d3df',
+    colorPrimary: '#f8b26a',
+    colorPrimaryBg: '#fff4e8',
+    colorPrimaryBgHover: '#fde7cc',
+    colorPrimaryBorder: '#f7cf9e',
     // Custom secondary button tokens
     buttonSecondaryColor: '#custom-color',
     buttonSecondaryBg: '#custom-bg',
@@ -113,10 +113,10 @@ test('getSecondaryButtonStyle uses custom tokens when provided', () => {
 
 test('getSecondaryButtonHoverStyles uses custom tokens when provided', () => {
   const mockTheme = {
-    colorPrimary: '#2893B3',
-    colorPrimaryBg: '#e6f4f7',
-    colorPrimaryBgHover: '#cce9ef',
-    colorPrimaryBorder: '#99d3df',
+    colorPrimary: '#f8b26a',
+    colorPrimaryBg: '#fff4e8',
+    colorPrimaryBgHover: '#fde7cc',
+    colorPrimaryBorder: '#f7cf9e',
     // Custom secondary button tokens
     buttonSecondaryHoverColor: '#custom-hover-color',
     buttonSecondaryHoverBg: '#custom-hover-bg',
@@ -147,10 +147,10 @@ test('getSecondaryButtonHoverStyles uses custom tokens when provided', () => {
 
 test('getSecondaryButtonStyle supports partial token overrides', () => {
   const mockTheme = {
-    colorPrimary: '#2893B3',
-    colorPrimaryBg: '#e6f4f7',
-    colorPrimaryBgHover: '#cce9ef',
-    colorPrimaryBorder: '#99d3df',
+    colorPrimary: '#f8b26a',
+    colorPrimaryBg: '#fff4e8',
+    colorPrimaryBgHover: '#fde7cc',
+    colorPrimaryBorder: '#f7cf9e',
     // Only override some tokens
     buttonSecondaryBg: '#custom-bg',
     buttonSecondaryBorderColor: '#custom-border',
@@ -162,15 +162,15 @@ test('getSecondaryButtonStyle supports partial token overrides', () => {
   expect(styles.backgroundColor).toBe('#custom-bg');
   expect(styles.borderColor).toBe('#custom-border');
   // Should fallback to Ant Design tokens where not provided
-  expect(styles.color).toBe('#2893B3');
+  expect(styles.color).toBe('#f8b26a');
 });
 
 test('getSecondaryButtonHoverStyles supports partial token overrides', () => {
   const mockTheme = {
-    colorPrimary: '#2893B3',
-    colorPrimaryBg: '#e6f4f7',
-    colorPrimaryBgHover: '#cce9ef',
-    colorPrimaryBorder: '#99d3df',
+    colorPrimary: '#f8b26a',
+    colorPrimaryBg: '#fff4e8',
+    colorPrimaryBgHover: '#fde7cc',
+    colorPrimaryBorder: '#f7cf9e',
     // Only override hover bg
     buttonSecondaryHoverBg: '#custom-hover-bg',
   } as SupersetTheme;
@@ -182,14 +182,14 @@ test('getSecondaryButtonHoverStyles supports partial token overrides', () => {
     '#custom-hover-bg !important',
   );
   // Should fallback to Ant Design tokens where not provided
-  expect(hoverStyles['&:hover'].color).toBe('#2893B3 !important');
-  expect(hoverStyles['&:active'].backgroundColor).toBe('#99d3df !important');
+  expect(hoverStyles['&:hover'].color).toBe('#f8b26a !important');
+  expect(hoverStyles['&:active'].backgroundColor).toBe('#f7cf9e !important');
 });
 
 test('getSecondaryButtonStyle falls back when tokens are empty strings', () => {
   const mockTheme = {
-    colorPrimary: '#2893B3',
-    colorPrimaryBg: '#e6f4f7',
+    colorPrimary: '#f8b26a',
+    colorPrimaryBg: '#fff4e8',
     buttonSecondaryColor: '',
     buttonSecondaryBg: '',
     buttonSecondaryBorderColor: '',
@@ -198,8 +198,8 @@ test('getSecondaryButtonStyle falls back when tokens are empty strings', () => {
   const styles = getSecondaryButtonStyle(mockTheme);
 
   // Empty strings should trigger fallback to primary tokens
-  expect(styles.color).toBe('#2893B3');
-  expect(styles.backgroundColor).toBe('#e6f4f7');
+  expect(styles.color).toBe('#f8b26a');
+  expect(styles.backgroundColor).toBe('#fff4e8');
   expect(styles.borderColor).toBe('transparent');
 });
 

@@ -415,7 +415,7 @@ test('Theme edge cases handles algorithm-only config with base theme', () => {
 test('Theme base theme integration merges base theme tokens with empty user theme', () => {
   const baseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
+      colorPrimary: '#f8b26a',
       colorError: '#e04355',
       fontFamily: 'Inter, Helvetica',
     },
@@ -427,7 +427,7 @@ test('Theme base theme integration merges base theme tokens with empty user them
 
   const theme = Theme.fromConfig(userTheme, baseTheme);
 
-  expect(theme.theme.colorPrimary).toBe('#2893B3');
+  expect(theme.theme.colorPrimary).toBe('#f8b26a');
   expect(theme.theme.colorError).toBe('#e04355');
   expect(theme.theme.fontFamily).toBe('Inter, Helvetica');
 
@@ -439,7 +439,7 @@ test('Theme base theme integration merges base theme tokens with empty user them
 test('Theme base theme integration allows user theme to override specific base theme tokens', () => {
   const baseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
+      colorPrimary: '#f8b26a',
       colorError: '#e04355',
       fontFamily: 'Inter, Helvetica',
       borderRadius: 4,
@@ -468,7 +468,7 @@ test('Theme base theme integration allows user theme to override specific base t
 test('Theme base theme integration handles base theme with dark algorithm correctly', () => {
   const baseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
+      colorPrimary: '#f8b26a',
       fontFamily: 'Inter, Helvetica',
     },
   };
@@ -496,7 +496,7 @@ test('Theme base theme integration works with real-world Superset base theme con
   // Simulate actual Superset base theme (THEME_DEFAULT/THEME_DARK from config)
   const supersetBaseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
+      colorPrimary: '#f8b26a',
       colorError: '#e04355',
       colorWarning: '#fcc700',
       colorSuccess: '#5ac189',
@@ -518,7 +518,7 @@ test('Theme base theme integration works with real-world Superset base theme con
 
   // Test light mode
   const lightTheme = Theme.fromConfig(themeDefault, supersetBaseTheme);
-  expect(lightTheme.theme.colorPrimary).toBe('#2893B3');
+  expect(lightTheme.theme.colorPrimary).toBe('#f8b26a');
   expect(lightTheme.theme.fontFamily).toBe("'Inter', Helvetica, Arial");
 
   // Test dark mode
@@ -535,7 +535,7 @@ test('Theme base theme integration works with real-world Superset base theme con
 test('Theme base theme integration handles component overrides in base theme', () => {
   const baseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
+      colorPrimary: '#f8b26a',
     },
     components: {
       Button: {
@@ -560,7 +560,7 @@ test('Theme base theme integration handles component overrides in base theme', (
 test('Theme base theme integration properly handles algorithm property override', () => {
   const baseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
+      colorPrimary: '#f8b26a',
     },
     algorithm: antdThemeImport.defaultAlgorithm,
   };
@@ -586,7 +586,7 @@ test('Theme base theme integration properly handles algorithm property override'
 test('Theme base theme integration handles cssVar, hashed and inherit properties correctly', () => {
   const baseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
+      colorPrimary: '#f8b26a',
     },
     cssVar: true,
     hashed: false,
@@ -615,7 +615,7 @@ test('Theme base theme integration handles cssVar, hashed and inherit properties
 test('Theme base theme integration merges nested component styles correctly', () => {
   const baseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
+      colorPrimary: '#f8b26a',
       fontFamily: 'BaseFont',
     },
     components: {
@@ -662,14 +662,14 @@ test('Theme base theme integration merges nested component styles correctly', ()
 test('Theme base theme integration setConfig replaces theme config entirely (does not preserve base theme)', () => {
   const baseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
+      colorPrimary: '#f8b26a',
       fontFamily: 'Inter',
     },
   };
 
   const theme = Theme.fromConfig({}, baseTheme);
 
-  expect(theme.theme.colorPrimary).toBe('#2893B3');
+  expect(theme.theme.colorPrimary).toBe('#f8b26a');
   expect(theme.theme.fontFamily).toBe('Inter');
 
   // Update config (simulating theme change)
@@ -691,7 +691,7 @@ test('Theme base theme integration minimal theme preserves ALL base theme tokens
   // Simulate a comprehensive base theme with many tokens
   const baseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
+      colorPrimary: '#f8b26a',
       colorError: '#e04355',
       colorWarning: '#fcc700',
       colorSuccess: '#5ac189',
@@ -744,7 +744,7 @@ test('Theme base theme integration minimal theme preserves ALL base theme tokens
 test('Theme base theme integration arrays in themes are replaced entirely, not merged by index', () => {
   const baseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
+      colorPrimary: '#f8b26a',
     },
     algorithm: [
       antdThemeImport.compactAlgorithm,
@@ -843,8 +843,8 @@ test('Theme includes both echartsOptionsOverrides and echartsOptionsOverridesByC
 test('colorLink derives from colorPrimary when merging with base theme', () => {
   const baseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
-      colorLink: '#2893B3',
+      colorPrimary: '#f8b26a',
+      colorLink: '#f8b26a',
       colorInfo: '#66bcfe',
     },
   };
@@ -865,8 +865,8 @@ test('colorLink derives from colorPrimary when merging with base theme', () => {
 test('colorLink is not overridden when user explicitly sets it', () => {
   const baseTheme: AnyThemeConfig = {
     token: {
-      colorPrimary: '#2893B3',
-      colorLink: '#2893B3',
+      colorPrimary: '#f8b26a',
+      colorLink: '#f8b26a',
     },
   };
 

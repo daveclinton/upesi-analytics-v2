@@ -28,7 +28,7 @@ const schemes = [
     group: ColorSchemeGroup.Featured,
     colors: [
       '#004960',
-      '#2893B3',
+      '#f8b26a',
       '#20A7C9',
       '#5CC0DA',
       '#7DCDE1',
