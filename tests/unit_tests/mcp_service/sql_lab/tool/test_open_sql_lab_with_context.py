@@ -123,7 +123,7 @@ class TestOpenSqlLabWithContext:
                 patch.object(
                     mod,
                     "get_superset_base_url",
-                    return_value="https://superset.example.com",
+                    return_value="https://upesi.example.com",
                 ),
             ):
                 response = mod.open_sql_lab_with_context(request, _make_mock_ctx())
@@ -175,7 +175,7 @@ class TestOpenSqlLabWithContext:
                 patch.object(
                     mod,
                     "get_superset_base_url",
-                    return_value="https://superset.example.com",
+                    return_value="https://upesi.example.com",
                 ),
             ):
                 response = mod.open_sql_lab_with_context(request, _make_mock_ctx())
@@ -218,7 +218,7 @@ class TestOpenSqlLabWithContext:
                 patch.object(
                     mod,
                     "get_superset_base_url",
-                    return_value="https://superset.example.com",
+                    return_value="https://upesi.example.com",
                 ),
             ):
                 response = mod.open_sql_lab_with_context(request, _make_mock_ctx())
@@ -242,7 +242,7 @@ class TestOpenSqlLabWithContext:
         mod, saved_modules = _get_tool_module()
         try:
             url = (
-                "https://superset.example.com/sqllab?"
+                "https://upesi.example.com/sqllab?"
                 "dbid=7&schema=analytics&sql=SELECT+1&title=Inspect+query"
             )
 

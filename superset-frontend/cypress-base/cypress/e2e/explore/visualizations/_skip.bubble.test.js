@@ -20,7 +20,7 @@ import { getDatasetId } from './shared.helper';
 
 describe('Visualization > Bubble', () => {
   beforeEach(() => {
-    cy.intercept('POST', '**/superset/explore_json/**').as('getJson');
+    cy.intercept('POST', '**/upesi/explore_json/**').as('getJson');
   });
 
   const getBubbleFormData = datasetId => ({

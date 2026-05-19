@@ -361,7 +361,7 @@ def test_import_database_oauth2_redirect_is_nonfatal(
         side_effect=OAuth2RedirectError(
             url="https://oauth.example.com/authorize",
             tab_id="abc-123",
-            redirect_uri="https://superset.example.com/callback",
+            redirect_uri="https://upesi.example.com/callback",
         ),
     )
 

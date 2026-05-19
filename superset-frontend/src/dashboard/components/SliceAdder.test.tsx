@@ -152,9 +152,9 @@ describe('SliceAdder', () => {
   // eslint-disable-next-line no-restricted-globals -- TODO: Migrate from describe blocks
   describe('sortByComparator', () => {
     const baseSlice = {
-      slice_url: '/superset/explore/',
+      slice_url: '/upesi/explore/',
       thumbnail_url: '/thumbnail',
-      datasource_url: '/superset/datasource/1',
+      datasource_url: '/upesi/datasource/1',
       changed_on_humanized: '1 day ago',
       datasource_id: 1,
       datasource_name: 'test_datasource',

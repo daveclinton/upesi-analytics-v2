@@ -1080,7 +1080,7 @@ class TestGenerateExploreLink:
         """Test that generate_explore_link uses the configured base URL"""
         from urllib.parse import urlparse
 
-        mock_get_base_url.return_value = "https://superset.example.com"
+        mock_get_base_url.return_value = "https://upesi.example.com"
         form_data = {"viz_type": "table", "metrics": ["count"]}
 
         # Mock dataset not found to trigger fallback URL

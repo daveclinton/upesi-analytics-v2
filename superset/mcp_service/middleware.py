@@ -90,7 +90,7 @@ def _sanitize_error_for_logging(error: Exception) -> str:
 
     # File paths - bounded pattern
     error_str = re.sub(
-        r"/[a-zA-Z0-9_\-/.]{1,200}/superset/", "/[REDACTED]/superset/", error_str
+        r"/[a-zA-Z0-9_\-/.]{1,200}/upesi/", "/[REDACTED]/upesi/", error_str
     )
 
     # Generic database connection URIs (redis, snowflake, bigquery, mssql, etc.)

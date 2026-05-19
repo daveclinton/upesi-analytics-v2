@@ -594,7 +594,7 @@ def test_sanitize_for_llm_context_recurses_through_nested_payloads():
 
 def test_sanitize_for_llm_context_preserves_excluded_operational_fields():
     payload = {
-        "url": "https://superset.example.com/dashboard/7",
+        "url": "https://upesi.example.com/dashboard/7",
         "uuid": "9f6b69e8-0d89-4b43-92b4-a5f645b37363",
         "slug": "north-america-sales",
         "cache_key": "dashboard-cache-key",
@@ -767,14 +767,14 @@ def test_sanitize_for_llm_context_preserves_nested_operational_fields_in_lists()
         "targets": [
             {
                 "column": {"name": "region"},
-                "url": "/superset/explore/?slice_id=42",
+                "url": "/upesi/explore/?slice_id=42",
             }
         ],
     }
 
     result = sanitize_for_llm_context(payload)
 
-    assert result["targets"][0]["url"] == "/superset/explore/?slice_id=42"
+    assert result["targets"][0]["url"] == "/upesi/explore/?slice_id=42"
     assert result["targets"][0]["column"]["name"] == (
         f"{LLM_CONTEXT_OPEN_DELIMITER}\nregion\n{LLM_CONTEXT_CLOSE_DELIMITER}"
     )

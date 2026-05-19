@@ -24,7 +24,7 @@ import yaml
 
 
 def _create_example_tree(base_dir: Path) -> Path:
-    """Create a minimal example directory tree under base_dir/superset/examples/.
+    """Create a minimal example directory tree under base_dir/upesi/examples/.
 
     Returns the 'superset' directory (what files("superset") would return).
     """

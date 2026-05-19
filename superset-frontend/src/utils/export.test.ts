@@ -407,19 +407,19 @@ const { ensureAppRoot } = jest.requireMock('./pathUtils');
 const doublePrefixTestCases = [
   {
     name: 'subdirectory prefix',
-    appRoot: '/superset',
+    appRoot: '/upesi',
     resource: 'dashboard',
     ids: [1],
   },
   {
     name: 'subdirectory prefix (dataset)',
-    appRoot: '/superset',
+    appRoot: '/upesi',
     resource: 'dataset',
     ids: [1],
   },
   {
     name: 'nested prefix',
-    appRoot: '/my-app/superset',
+    appRoot: '/my-app/upesi',
     resource: 'dataset',
     ids: [1, 2],
   },

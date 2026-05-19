@@ -55,7 +55,7 @@ jest.mock('react-router-dom', () => ({
 const dbProps = {
   show: true,
   database_name: 'my database',
-  sqlalchemy_uri: 'postgres://superset:superset@something:1234/superset',
+  sqlalchemy_uri: 'postgres://upesi:superset@something:1234/upesi',
   onHide: () => {},
 };
 

@@ -115,7 +115,7 @@ class TestDatabaseModel(SupersetTestCase):
         SupersetTestCase.is_module_installed("mysqlclient"), "mysqlclient not installed"
     )
     def test_database_schema_mysql(self):
-        sqlalchemy_uri = "mysql://root@localhost/superset"
+        sqlalchemy_uri = "mysql://root@localhost/upesi"
         model = Database(database_name="test_database", sqlalchemy_uri=sqlalchemy_uri)
 
         with model.get_sqla_engine() as engine:

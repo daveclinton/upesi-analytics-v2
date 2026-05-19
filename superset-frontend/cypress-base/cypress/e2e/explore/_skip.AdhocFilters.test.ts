@@ -21,8 +21,8 @@ describe('AdhocFilters', () => {
     cy.intercept('GET', '**/api/v1/datasource/table/*/column/name/values').as(
       'filterValues',
     );
-    cy.intercept('POST', '**/superset/explore_json/**').as('postJson');
-    cy.intercept('GET', '**/superset/explore_json/**').as('getJson');
+    cy.intercept('POST', '**/upesi/explore_json/**').as('postJson');
+    cy.intercept('GET', '**/upesi/explore_json/**').as('getJson');
     cy.visitChartByName('Boys'); // a table chart
     cy.verifySliceSuccess({ waitAlias: '@postJson' });
   });

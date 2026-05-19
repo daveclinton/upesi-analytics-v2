@@ -665,7 +665,7 @@ def test_execute_oauth2_redirect_error_propagates(
         side_effect=OAuth2RedirectError(
             url="https://oauth.example.com/authorize",
             tab_id="test-tab",
-            redirect_uri="https://superset.example.com/callback",
+            redirect_uri="https://upesi.example.com/callback",
         ),
     )
     mocker.patch.dict(

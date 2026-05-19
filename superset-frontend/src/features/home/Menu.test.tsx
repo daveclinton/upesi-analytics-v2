@@ -122,7 +122,7 @@ const mockedProps = {
         name: 'Home',
         icon: '',
         label: 'Home',
-        url: '/superset/welcome',
+        url: '/upesi/welcome',
         index: 1,
       },
       {
@@ -184,8 +184,8 @@ const mockedProps = {
       },
     ],
     brand: {
-      path: '/superset/welcome/',
-      icon: '/static/assets/images/superset-logo-horiz.png',
+      path: '/upesi/welcome/',
+      icon: '/static/assets/images/upesi-logo-horiz.png',
       alt: 'Apache Superset',
       width: '126',
       tooltip: '',
@@ -719,7 +719,7 @@ test('should not render the brand text if not available', async () => {
 });
 
 test('brand logo href should not be prefixed with app root when brandLogoHref is an absolute URL', async () => {
-  applicationRootMock.mockReturnValue('/superset');
+  applicationRootMock.mockReturnValue('/upesi');
   useThemeMock.mockReturnValue({
     ...CoreTheme.supersetTheme,
     brandLogoUrl: '/static/assets/images/custom-logo.png',
@@ -741,7 +741,7 @@ test('brand logo href should not be prefixed with app root when brandLogoHref is
 });
 
 test('brand logo href should not be prefixed with app root when brandLogoHref is protocol-relative', async () => {
-  applicationRootMock.mockReturnValue('/superset');
+  applicationRootMock.mockReturnValue('/upesi');
   useThemeMock.mockReturnValue({
     ...CoreTheme.supersetTheme,
     brandLogoUrl: '/static/assets/images/custom-logo.png',
@@ -763,7 +763,7 @@ test('brand logo href should not be prefixed with app root when brandLogoHref is
 });
 
 test('brand path should be prefixed with app root in subdirectory deployment', async () => {
-  applicationRootMock.mockReturnValue('/superset');
+  applicationRootMock.mockReturnValue('/upesi');
   useSelectorMock.mockReturnValue({ roles: user.roles });
 
   const propsWithSimplePath = {
@@ -787,12 +787,12 @@ test('brand path should be prefixed with app root in subdirectory deployment', a
   const brandLink = await screen.findByRole('link', {
     name: new RegExp(propsWithSimplePath.data.brand.alt, 'i'),
   });
-  expect(brandLink).toHaveAttribute('href', '/superset/welcome/');
+  expect(brandLink).toHaveAttribute('href', '/upesi/welcome/');
 });
 
 test('brand link falls back to brand.path when theme brandLogoUrl is absent', async () => {
   // useThemeMock default returns supersetTheme with brandLogoUrl undefined (falsy)
-  applicationRootMock.mockReturnValue('/superset');
+  applicationRootMock.mockReturnValue('/upesi');
   useSelectorMock.mockReturnValue({ roles: user.roles });
 
   const propsWithFallbackPath = {
@@ -816,6 +816,6 @@ test('brand link falls back to brand.path when theme brandLogoUrl is absent', as
   const brandLink = await screen.findByRole('link', {
     name: new RegExp(propsWithFallbackPath.data.brand.alt, 'i'),
   });
-  // ensureAppRoot must have been applied: /welcome/ → /superset/welcome/
-  expect(brandLink).toHaveAttribute('href', '/superset/welcome/');
+  // ensureAppRoot must have been applied: /welcome/ → /upesi/welcome/
+  expect(brandLink).toHaveAttribute('href', '/upesi/welcome/');
 });

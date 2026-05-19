@@ -216,11 +216,11 @@ export const routes: Routes = [
     Component: Login,
   },
   {
-    path: '/superset/welcome/',
+    path: '/upesi/welcome/',
     Component: Home,
   },
   {
-    path: '/superset/file-handler',
+    path: '/upesi/file-handler',
     Component: FileHandler,
   },
   {
@@ -228,7 +228,7 @@ export const routes: Routes = [
     Component: DashboardList,
   },
   {
-    path: '/superset/dashboard/:idOrSlug/',
+    path: '/upesi/dashboard/:idOrSlug/',
     Component: Dashboard,
   },
   {
@@ -298,7 +298,7 @@ export const routes: Routes = [
     Component: Chart,
   },
   {
-    path: '/superset/explore/p',
+    path: '/upesi/explore/p',
     Component: Chart,
   },
   {
@@ -334,11 +334,11 @@ export const routes: Routes = [
 
 if (isFeatureEnabled(FeatureFlag.TaggingSystem)) {
   routes.push({
-    path: '/superset/all_entities/',
+    path: '/upesi/all_entities/',
     Component: AllEntities,
   });
   routes.push({
-    path: '/superset/tags/',
+    path: '/upesi/tags/',
     Component: Tags,
   });
 }

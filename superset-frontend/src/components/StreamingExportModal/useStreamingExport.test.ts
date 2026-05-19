@@ -143,7 +143,7 @@ test('useStreamingExport cleans up on unmount', () => {
 test('retryExport reuses the same URL from the original startExport call', async () => {
   // This test ensures that retryExport uses the exact same URL that was passed to startExport,
   // which is important for subdirectory deployments where the URL is already prefixed.
-  const originalUrl = '/superset/api/v1/sqllab/export_streaming/';
+  const originalUrl = '/upesi/api/v1/sqllab/export_streaming/';
   const mockFetch = jest.fn().mockResolvedValue({
     ok: true,
     headers: new Headers({
@@ -239,7 +239,7 @@ const createPrefixTestMockFetch = () =>
   });
 
 test('URL prefix guard applies prefix to unprefixed relative URL when app root is configured', async () => {
-  const appRoot = '/superset';
+  const appRoot = '/upesi';
   applicationRoot.mockReturnValue(appRoot);
   makeUrl.mockImplementation((path: string) => `${appRoot}${path}`);
 
@@ -261,13 +261,13 @@ test('URL prefix guard applies prefix to unprefixed relative URL when app root i
   });
 
   expect(mockFetch).toHaveBeenCalledWith(
-    '/superset/api/v1/sqllab/export_streaming/',
+    '/upesi/api/v1/sqllab/export_streaming/',
     expect.any(Object),
   );
 });
 
 test('URL prefix guard does not double-prefix URL that already has app root', async () => {
-  const appRoot = '/superset';
+  const appRoot = '/upesi';
   applicationRoot.mockReturnValue(appRoot);
   makeUrl.mockImplementation((path: string) => `${appRoot}${path}`);
 
@@ -278,7 +278,7 @@ test('URL prefix guard does not double-prefix URL that already has app root', as
 
   act(() => {
     result.current.startExport({
-      url: '/superset/api/v1/sqllab/export_streaming/',
+      url: '/upesi/api/v1/sqllab/export_streaming/',
       payload: { client_id: 'test-id' },
       exportType: 'csv',
     });
@@ -289,7 +289,7 @@ test('URL prefix guard does not double-prefix URL that already has app root', as
   });
 
   expect(mockFetch).toHaveBeenCalledWith(
-    '/superset/api/v1/sqllab/export_streaming/',
+    '/upesi/api/v1/sqllab/export_streaming/',
     expect.any(Object),
   );
 });
@@ -321,7 +321,7 @@ test('URL prefix guard leaves URL unchanged when no app root is configured', asy
 });
 
 test('URL prefix guard normalizes relative URL without leading slash and applies prefix', async () => {
-  const appRoot = '/superset';
+  const appRoot = '/upesi';
   applicationRoot.mockReturnValue(appRoot);
   makeUrl.mockImplementation((path: string) => `${appRoot}${path}`);
 
@@ -344,7 +344,7 @@ test('URL prefix guard normalizes relative URL without leading slash and applies
 
   // Should add leading slash and apply prefix
   expect(mockFetch).toHaveBeenCalledWith(
-    '/superset/api/v1/sqllab/export_streaming/',
+    '/upesi/api/v1/sqllab/export_streaming/',
     expect.any(Object),
   );
 });
@@ -378,7 +378,7 @@ test('URL prefix guard normalizes non-slash URL to leading slash when no app roo
 });
 
 test('URL prefix guard leaves absolute URLs (https) unchanged', async () => {
-  const appRoot = '/superset';
+  const appRoot = '/upesi';
   applicationRoot.mockReturnValue(appRoot);
   makeUrl.mockImplementation((path: string) => `${appRoot}${path}`);
 
@@ -406,7 +406,7 @@ test('URL prefix guard leaves absolute URLs (https) unchanged', async () => {
 });
 
 test('URL prefix guard leaves protocol-relative URLs (//host) unchanged', async () => {
-  const appRoot = '/superset';
+  const appRoot = '/upesi';
   applicationRoot.mockReturnValue(appRoot);
   makeUrl.mockImplementation((path: string) => `${appRoot}${path}`);
 
@@ -463,7 +463,7 @@ test('URL prefix guard correctly handles sibling paths (prefixes /app2 when appR
 });
 
 test('URL prefix guard does not double-prefix URL with query string at app root', async () => {
-  const appRoot = '/superset';
+  const appRoot = '/upesi';
   applicationRoot.mockReturnValue(appRoot);
   makeUrl.mockImplementation((path: string) => `${appRoot}${path}`);
 
@@ -474,7 +474,7 @@ test('URL prefix guard does not double-prefix URL with query string at app root'
 
   act(() => {
     result.current.startExport({
-      url: '/superset?foo=1&bar=2',
+      url: '/upesi?foo=1&bar=2',
       payload: { client_id: 'test-id' },
       exportType: 'csv',
     });
@@ -484,15 +484,15 @@ test('URL prefix guard does not double-prefix URL with query string at app root'
     expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 
-  // Should NOT double-prefix to /superset/superset?foo=1&bar=2
+  // Should NOT double-prefix to /upesi/upesi?foo=1&bar=2
   expect(mockFetch).toHaveBeenCalledWith(
-    '/superset?foo=1&bar=2',
+    '/upesi?foo=1&bar=2',
     expect.any(Object),
   );
 });
 
 test('URL prefix guard does not double-prefix URL with hash at app root', async () => {
-  const appRoot = '/superset';
+  const appRoot = '/upesi';
   applicationRoot.mockReturnValue(appRoot);
   makeUrl.mockImplementation((path: string) => `${appRoot}${path}`);
 
@@ -503,7 +503,7 @@ test('URL prefix guard does not double-prefix URL with hash at app root', async 
 
   act(() => {
     result.current.startExport({
-      url: '/superset#section',
+      url: '/upesi#section',
       payload: { client_id: 'test-id' },
       exportType: 'csv',
     });
@@ -513,9 +513,9 @@ test('URL prefix guard does not double-prefix URL with hash at app root', async 
     expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 
-  // Should NOT double-prefix to /superset/superset#section
+  // Should NOT double-prefix to /upesi/upesi#section
   expect(mockFetch).toHaveBeenCalledWith(
-    '/superset#section',
+    '/upesi#section',
     expect.any(Object),
   );
 });

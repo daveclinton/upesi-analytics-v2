@@ -184,7 +184,7 @@ def test_load_explore_json_into_cache_preserves_oauth2_redirect_error(
     viz_obj.get_payload.side_effect = OAuth2RedirectError(
         url="https://accounts.example.com/o/oauth2/v2/auth?...",
         tab_id="tab-123",
-        redirect_uri="https://superset.example.com/oauth2/redirect",
+        redirect_uri="https://upesi.example.com/oauth2/redirect",
     )
     mock_get_viz.return_value = viz_obj
 
@@ -199,7 +199,7 @@ def test_load_explore_json_into_cache_preserves_oauth2_redirect_error(
     assert errors[0]["extra"] == {
         "url": "https://accounts.example.com/o/oauth2/v2/auth?...",
         "tab_id": "tab-123",
-        "redirect_uri": "https://superset.example.com/oauth2/redirect",
+        "redirect_uri": "https://upesi.example.com/oauth2/redirect",
     }
 
 

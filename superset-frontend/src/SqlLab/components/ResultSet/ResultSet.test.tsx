@@ -648,7 +648,7 @@ describe('ResultSet', () => {
   test('should use non-streaming export (href) when rows below threshold', async () => {
     // This test validates that when rows < CSV_STREAMING_ROW_THRESHOLD,
     // the component uses the direct download href instead of streaming export.
-    const appRoot = '/superset';
+    const appRoot = '/upesi';
     applicationRootMock.mockReturnValue(appRoot);
 
     // Create a query with rows BELOW the threshold
@@ -707,13 +707,13 @@ describe('ResultSet', () => {
     },
     {
       name: 'with subdirectory prefix',
-      appRoot: '/superset',
-      expectedUrl: '/superset/api/v1/sqllab/export_streaming/',
+      appRoot: '/upesi',
+      expectedUrl: '/upesi/api/v1/sqllab/export_streaming/',
     },
     {
       name: 'with nested subdirectory prefix',
-      appRoot: '/my-app/superset',
-      expectedUrl: '/my-app/superset/api/v1/sqllab/export_streaming/',
+      appRoot: '/my-app/upesi',
+      expectedUrl: '/my-app/upesi/api/v1/sqllab/export_streaming/',
     },
   ])(
     'streaming export URL respects app root configuration: $name',

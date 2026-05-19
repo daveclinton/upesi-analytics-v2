@@ -1211,7 +1211,7 @@ class TestExecuteSqlOAuth2:
         mock_database.execute.side_effect = OAuth2RedirectError(
             url="https://oauth.example.com/authorize",
             tab_id="test-tab-id",
-            redirect_uri="https://superset.example.com/callback",
+            redirect_uri="https://upesi.example.com/callback",
         )
         mock_db.session.query.return_value.filter_by.return_value.first.return_value = (
             mock_database

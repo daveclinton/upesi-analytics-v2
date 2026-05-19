@@ -62,7 +62,7 @@ beforeEach(() => {
 // Streaming uses native fetch (not SupersetClient), so exportChart must apply
 // ensureAppRoot before passing the URL to onStartStreamingExport.
 test('exportChart v1 API passes prefixed URL to onStartStreamingExport when app root is configured', async () => {
-  const appRoot = '/superset';
+  const appRoot = '/upesi';
   ensureAppRoot.mockImplementation((path: string) => `${appRoot}${path}`);
 
   const onStartStreamingExport = jest.fn();
@@ -75,7 +75,7 @@ test('exportChart v1 API passes prefixed URL to onStartStreamingExport when app 
 
   expect(onStartStreamingExport).toHaveBeenCalledTimes(1);
   const callArgs = onStartStreamingExport.mock.calls[0][0];
-  expect(callArgs.url).toBe('/superset/api/v1/chart/data');
+  expect(callArgs.url).toBe('/upesi/api/v1/chart/data');
   expect(callArgs.exportType).toBe('csv');
 });
 
@@ -96,7 +96,7 @@ test('exportChart v1 API passes unprefixed URL when no app root is configured', 
 });
 
 test('exportChart v1 API passes nested prefix for deeply nested deployments', async () => {
-  const appRoot = '/my-company/analytics/superset';
+  const appRoot = '/my-company/analytics/upesi';
   ensureAppRoot.mockImplementation((path: string) => `${appRoot}${path}`);
 
   const onStartStreamingExport = jest.fn();
@@ -109,7 +109,7 @@ test('exportChart v1 API passes nested prefix for deeply nested deployments', as
 
   expect(onStartStreamingExport).toHaveBeenCalledTimes(1);
   const callArgs = onStartStreamingExport.mock.calls[0][0];
-  expect(callArgs.url).toBe('/my-company/analytics/superset/api/v1/chart/data');
+  expect(callArgs.url).toBe('/my-company/analytics/upesi/api/v1/chart/data');
   expect(callArgs.exportType).toBe('xlsx');
 });
 
@@ -164,7 +164,7 @@ test('exportChart passes xlsx exportType for Excel exports', async () => {
 });
 
 test('exportChart legacy API (useLegacyApi=true) passes prefixed URL to onStartStreamingExport when app root is configured', async () => {
-  const appRoot = '/superset';
+  const appRoot = '/upesi';
   ensureAppRoot.mockImplementation((path: string) => `${appRoot}${path}`);
 
   getChartMetadataRegistry.mockReturnValue({
@@ -185,9 +185,9 @@ test('exportChart legacy API (useLegacyApi=true) passes prefixed URL to onStartS
 
   expect(onStartStreamingExport).toHaveBeenCalledTimes(1);
   const callArgs = onStartStreamingExport.mock.calls[0][0];
-  // The legacy blueprint path is /superset/explore_json/; with appRoot=/superset the
-  // full streaming URL is /superset/superset/explore_json/ (appRoot + blueprint prefix).
-  expect(callArgs.url).toBe('/superset/superset/explore_json/?csv=true');
+  // The legacy blueprint path is /upesi/explore_json/; with appRoot=/upesi the
+  // full streaming URL is /upesi/upesi/explore_json/ (appRoot + blueprint prefix).
+  expect(callArgs.url).toBe('/upesi/upesi/explore_json/?csv=true');
   expect(callArgs.exportType).toBe('csv');
 });
 
@@ -212,7 +212,7 @@ test('exportChart legacy API builds relative URL for CSV export without app root
 
   expect(onStartStreamingExport).toHaveBeenCalledTimes(1);
   const callArgs = onStartStreamingExport.mock.calls[0][0];
-  expect(callArgs.url).toBe('/superset/explore_json/?csv=true');
+  expect(callArgs.url).toBe('/upesi/explore_json/?csv=true');
 });
 
 test('exportChart legacy API builds relative URL for xlsx export', async () => {
@@ -237,7 +237,7 @@ test('exportChart legacy API builds relative URL for xlsx export', async () => {
 
   expect(onStartStreamingExport).toHaveBeenCalledTimes(1);
   const callArgs = onStartStreamingExport.mock.calls[0][0];
-  expect(callArgs.url).toBe('/superset/explore_json/?xlsx=true');
+  expect(callArgs.url).toBe('/upesi/explore_json/?xlsx=true');
 });
 
 test('exportChart legacy API calls postForm with relative URL', async () => {
@@ -261,7 +261,7 @@ test('exportChart legacy API calls postForm with relative URL', async () => {
 
   expect(SupersetClient.postForm).toHaveBeenCalledTimes(1);
   const [url] = SupersetClient.postForm.mock.calls[0];
-  expect(url).toBe('/superset/explore_json/?csv=true');
+  expect(url).toBe('/upesi/explore_json/?csv=true');
   expect(url).not.toMatch(/^https?:\/\//);
 });
 
@@ -287,5 +287,5 @@ test('exportChart legacy API includes force param when force=true', async () => 
 
   expect(onStartStreamingExport).toHaveBeenCalledTimes(1);
   const callArgs = onStartStreamingExport.mock.calls[0][0];
-  expect(callArgs.url).toBe('/superset/explore_json/?force=true&csv=true');
+  expect(callArgs.url).toBe('/upesi/explore_json/?force=true&csv=true');
 });

@@ -174,8 +174,8 @@ afterEach(() => {
 
 test('shows error when launchQueue is not supported', async () => {
   render(
-    <MemoryRouter initialEntries={['/superset/file-handler']}>
-      <Route path="/superset/file-handler">
+    <MemoryRouter initialEntries={['/upesi/file-handler']}>
+      <Route path="/upesi/file-handler">
         <FileHandler />
       </Route>
     </MemoryRouter>,
@@ -186,7 +186,7 @@ test('shows error when launchQueue is not supported', async () => {
     expect(mockAddDangerToast).toHaveBeenCalledWith(
       'File handling is not supported in this browser. Please use a modern browser like Chrome or Edge.',
     );
-    expect(mockHistoryPush).toHaveBeenCalledWith('/superset/welcome/');
+    expect(mockHistoryPush).toHaveBeenCalledWith('/upesi/welcome/');
   });
 });
 
@@ -194,8 +194,8 @@ test('redirects when no files are provided', async () => {
   const { triggerConsumer } = setupLaunchQueue();
 
   render(
-    <MemoryRouter initialEntries={['/superset/file-handler']}>
-      <Route path="/superset/file-handler">
+    <MemoryRouter initialEntries={['/upesi/file-handler']}>
+      <Route path="/upesi/file-handler">
         <FileHandler />
       </Route>
     </MemoryRouter>,
@@ -206,7 +206,7 @@ test('redirects when no files are provided', async () => {
   await triggerConsumer({ files: [] });
 
   await waitFor(() => {
-    expect(mockHistoryPush).toHaveBeenCalledWith('/superset/welcome/');
+    expect(mockHistoryPush).toHaveBeenCalledWith('/upesi/welcome/');
   });
 });
 
@@ -216,8 +216,8 @@ test.skip('handles CSV file correctly', async () => {
   setupLaunchQueue(fileHandle);
 
   render(
-    <MemoryRouter initialEntries={['/superset/file-handler']}>
-      <Route path="/superset/file-handler">
+    <MemoryRouter initialEntries={['/upesi/file-handler']}>
+      <Route path="/upesi/file-handler">
         <FileHandler />
       </Route>
     </MemoryRouter>,
@@ -237,8 +237,8 @@ test('handles Excel (.xls) file correctly', async () => {
   setupLaunchQueue(fileHandle);
 
   render(
-    <MemoryRouter initialEntries={['/superset/file-handler']}>
-      <Route path="/superset/file-handler">
+    <MemoryRouter initialEntries={['/upesi/file-handler']}>
+      <Route path="/upesi/file-handler">
         <FileHandler />
       </Route>
     </MemoryRouter>,
@@ -256,8 +256,8 @@ test('handles Excel (.xlsx) file correctly', async () => {
   const { triggerConsumer } = setupLaunchQueue();
 
   render(
-    <MemoryRouter initialEntries={['/superset/file-handler']}>
-      <Route path="/superset/file-handler">
+    <MemoryRouter initialEntries={['/upesi/file-handler']}>
+      <Route path="/upesi/file-handler">
         <FileHandler />
       </Route>
     </MemoryRouter>,
@@ -277,8 +277,8 @@ test('handles Parquet file correctly', async () => {
   setupLaunchQueue(fileHandle);
 
   render(
-    <MemoryRouter initialEntries={['/superset/file-handler']}>
-      <Route path="/superset/file-handler">
+    <MemoryRouter initialEntries={['/upesi/file-handler']}>
+      <Route path="/upesi/file-handler">
         <FileHandler />
       </Route>
     </MemoryRouter>,
@@ -295,8 +295,8 @@ test('shows error for unsupported file type', async () => {
   const { triggerConsumer } = setupLaunchQueue();
 
   render(
-    <MemoryRouter initialEntries={['/superset/file-handler']}>
-      <Route path="/superset/file-handler">
+    <MemoryRouter initialEntries={['/upesi/file-handler']}>
+      <Route path="/upesi/file-handler">
         <FileHandler />
       </Route>
     </MemoryRouter>,
@@ -311,7 +311,7 @@ test('shows error for unsupported file type', async () => {
     expect(mockAddDangerToast).toHaveBeenCalledWith(
       'Unsupported file type. Please use CSV, Excel, or Columnar files.',
     );
-    expect(mockHistoryPush).toHaveBeenCalledWith('/superset/welcome/');
+    expect(mockHistoryPush).toHaveBeenCalledWith('/upesi/welcome/');
   });
 });
 
@@ -320,8 +320,8 @@ test('handles file with uppercase extension', async () => {
   setupLaunchQueue(fileHandle);
 
   render(
-    <MemoryRouter initialEntries={['/superset/file-handler']}>
-      <Route path="/superset/file-handler">
+    <MemoryRouter initialEntries={['/upesi/file-handler']}>
+      <Route path="/upesi/file-handler">
         <FileHandler />
       </Route>
     </MemoryRouter>,
@@ -337,8 +337,8 @@ test('handles errors during file processing', async () => {
   const { triggerConsumer } = setupLaunchQueue();
 
   render(
-    <MemoryRouter initialEntries={['/superset/file-handler']}>
-      <Route path="/superset/file-handler">
+    <MemoryRouter initialEntries={['/upesi/file-handler']}>
+      <Route path="/upesi/file-handler">
         <FileHandler />
       </Route>
     </MemoryRouter>,
@@ -363,7 +363,7 @@ test('handles errors during file processing', async () => {
     expect(mockAddDangerToast).toHaveBeenCalledWith(
       'Failed to open file. Please try again.',
     );
-    expect(mockHistoryPush).toHaveBeenCalledWith('/superset/welcome/');
+    expect(mockHistoryPush).toHaveBeenCalledWith('/upesi/welcome/');
   });
 });
 
@@ -372,8 +372,8 @@ test('modal close redirects to welcome page', async () => {
   setupLaunchQueue(fileHandle);
 
   render(
-    <MemoryRouter initialEntries={['/superset/file-handler']}>
-      <Route path="/superset/file-handler">
+    <MemoryRouter initialEntries={['/upesi/file-handler']}>
+      <Route path="/upesi/file-handler">
         <FileHandler />
       </Route>
     </MemoryRouter>,
@@ -387,7 +387,7 @@ test('modal close redirects to welcome page', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Close' }));
 
   await waitFor(() => {
-    expect(mockHistoryPush).toHaveBeenCalledWith('/superset/welcome/');
+    expect(mockHistoryPush).toHaveBeenCalledWith('/upesi/welcome/');
   });
 });
 
@@ -395,8 +395,8 @@ test('shows loading state while waiting for file', () => {
   setupLaunchQueue();
 
   render(
-    <MemoryRouter initialEntries={['/superset/file-handler']}>
-      <Route path="/superset/file-handler">
+    <MemoryRouter initialEntries={['/upesi/file-handler']}>
+      <Route path="/upesi/file-handler">
         <FileHandler />
       </Route>
     </MemoryRouter>,

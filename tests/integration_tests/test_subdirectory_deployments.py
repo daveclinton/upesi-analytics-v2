@@ -40,10 +40,10 @@ class TestSubdirectoryDeployments(SupersetTestCase):
         mock_app = MagicMock()
         mock_app.return_value = [b"response"]
 
-        middleware = AppRootMiddleware(mock_app, "/superset")
+        middleware = AppRootMiddleware(mock_app, "/upesi")
 
         # Test with correct prefix
-        environ = EnvironBuilder("/superset/dashboard").get_environ()
+        environ = EnvironBuilder("/upesi/dashboard").get_environ()
         start_response = MagicMock()
 
         result = list(middleware(environ, start_response))
@@ -55,7 +55,7 @@ class TestSubdirectoryDeployments(SupersetTestCase):
         # PATH_INFO should be stripped of prefix
         assert called_environ["PATH_INFO"] == "/dashboard"
         # SCRIPT_NAME should be set to the prefix
-        assert called_environ["SCRIPT_NAME"] == "/superset"
+        assert called_environ["SCRIPT_NAME"] == "/upesi"
         assert result == [b"response"]
 
     def test_app_root_middleware_wrong_path_returns_404(self):
@@ -63,7 +63,7 @@ class TestSubdirectoryDeployments(SupersetTestCase):
         # Create a mock WSGI app
         mock_app = MagicMock()
 
-        middleware = AppRootMiddleware(mock_app, "/superset")
+        middleware = AppRootMiddleware(mock_app, "/upesi")
 
         # Test with incorrect prefix
         environ = EnvironBuilder("/wrong/path").get_environ()
@@ -85,10 +85,10 @@ class TestSubdirectoryDeployments(SupersetTestCase):
         mock_app = MagicMock()
         mock_app.return_value = [b"response"]
 
-        middleware = AppRootMiddleware(mock_app, "/superset")
+        middleware = AppRootMiddleware(mock_app, "/upesi")
 
         # Test with exact prefix path
-        environ = EnvironBuilder("/superset").get_environ()
+        environ = EnvironBuilder("/upesi").get_environ()
         start_response = MagicMock()
 
         list(middleware(environ, start_response))
@@ -100,12 +100,12 @@ class TestSubdirectoryDeployments(SupersetTestCase):
         # PATH_INFO should be empty
         assert called_environ["PATH_INFO"] == ""
         # SCRIPT_NAME should be set to the prefix
-        assert called_environ["SCRIPT_NAME"] == "/superset"
+        assert called_environ["SCRIPT_NAME"] == "/upesi"
 
     def test_redirect_to_login_with_app_root(self):
         """Test that redirect_to_login includes app root in next parameter."""
         with self.app.test_request_context(
-            "/superset/welcome/",
+            "/upesi/welcome/",
             environ_overrides={"SCRIPT_NAME": "/analytics"},
         ):
             response = redirect_to_login()
@@ -114,12 +114,12 @@ class TestSubdirectoryDeployments(SupersetTestCase):
 
             # The next parameter should include the app root prefix
             assert "next" in query_params
-            assert query_params["next"][0] == "/analytics/superset/welcome/"
+            assert query_params["next"][0] == "/analytics/upesi/welcome/"
 
     def test_redirect_to_login_with_query_string_and_app_root(self):
         """Test that redirect_to_login preserves query string with app root."""
         with self.app.test_request_context(
-            "/superset/welcome/?foo=bar",
+            "/upesi/welcome/?foo=bar",
             environ_overrides={"SCRIPT_NAME": "/analytics"},
         ):
             response = redirect_to_login()
@@ -128,18 +128,18 @@ class TestSubdirectoryDeployments(SupersetTestCase):
 
             # The next parameter should include both app root and query string
             assert "next" in query_params
-            assert query_params["next"][0] == "/analytics/superset/welcome/?foo=bar"
+            assert query_params["next"][0] == "/analytics/upesi/welcome/?foo=bar"
 
     def test_redirect_to_login_without_app_root(self):
         """Test that redirect_to_login works without app root (no regression)."""
-        with self.app.test_request_context("/superset/welcome/"):
+        with self.app.test_request_context("/upesi/welcome/"):
             response = redirect_to_login()
             parsed_url = urlparse(response.location)
             query_params = parse_qs(parsed_url.query)
 
             # The next parameter should be the path without any prefix
             assert "next" in query_params
-            assert query_params["next"][0] == "/superset/welcome/"
+            assert query_params["next"][0] == "/upesi/welcome/"
 
     def test_redirect_to_login_with_custom_target_and_app_root(self):
         """Test that redirect_to_login respects custom target parameter."""

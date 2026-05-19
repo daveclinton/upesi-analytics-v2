@@ -611,7 +611,7 @@ def test_get_datasource_full_name():
     [
         (None, None),
         ("https://mysuperset.com/abc", None),
-        ("https://mysuperset.com/superset/dashboard/", QuerySource.DASHBOARD),
+        ("https://mysuperset.com/upesi/dashboard/", QuerySource.DASHBOARD),
         ("https://mysuperset.com/explore/", QuerySource.CHART),
         ("https://mysuperset.com/sqllab/", QuerySource.SQL_LAB),
     ],

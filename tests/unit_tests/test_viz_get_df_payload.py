@@ -59,7 +59,7 @@ def test_get_df_payload_propagates_oauth2_redirect_error() -> None:
     oauth_exc = OAuth2RedirectError(
         url="https://accounts.example.com/o/oauth2/v2/auth?...",
         tab_id="tab-123",
-        redirect_uri="https://superset.example.com/oauth2/redirect",
+        redirect_uri="https://upesi.example.com/oauth2/redirect",
     )
 
     with patch.object(viz.BaseViz, "get_df", side_effect=oauth_exc):
@@ -70,7 +70,7 @@ def test_get_df_payload_propagates_oauth2_redirect_error() -> None:
     assert exc_info.value.error.extra == {
         "url": "https://accounts.example.com/o/oauth2/v2/auth?...",
         "tab_id": "tab-123",
-        "redirect_uri": "https://superset.example.com/oauth2/redirect",
+        "redirect_uri": "https://upesi.example.com/oauth2/redirect",
     }
 
 

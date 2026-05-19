@@ -177,10 +177,10 @@ class TestUtils(SupersetTestCase):
         assert list(split('a "b \\" c"')) == ["a", '"b \\" c"']
 
     def test_get_or_create_db(self):
-        get_or_create_db("test_db", "sqlite:///superset.db")
+        get_or_create_db("test_db", "sqlite:///upesi.db")
         database = db.session.query(Database).filter_by(database_name="test_db").one()
         assert database is not None
-        assert database.sqlalchemy_uri == "sqlite:///superset.db"
+        assert database.sqlalchemy_uri == "sqlite:///upesi.db"
         assert (
             security_manager.find_permission_view_menu("database_access", database.perm)
             is not None
@@ -197,11 +197,11 @@ class TestUtils(SupersetTestCase):
             get_or_create_db("test_db", "yoursql:superset.db/()")
 
     def test_get_or_create_db_existing_invalid_uri(self):
-        database = get_or_create_db("test_db", "sqlite:///superset.db")
+        database = get_or_create_db("test_db", "sqlite:///upesi.db")
         database.sqlalchemy_uri = "None"
         db.session.commit()
-        database = get_or_create_db("test_db", "sqlite:///superset.db")
-        assert database.sqlalchemy_uri == "sqlite:///superset.db"
+        database = get_or_create_db("test_db", "sqlite:///upesi.db")
+        assert database.sqlalchemy_uri == "sqlite:///upesi.db"
 
     def test_as_list(self):
         self.assertListEqual(as_list(123), [123])  # noqa: PT009
@@ -363,7 +363,7 @@ class TestUtils(SupersetTestCase):
 
         assert slc.viz is not None
         resp = self.get_json_resp(  # noqa: F841
-            f"/superset/explore_json/{slc.datasource_type}/{slc.datasource_id}/"
+            f"/upesi/explore_json/{slc.datasource_type}/{slc.datasource_id}/"
             + f'?form_data={{"slice_id": {slc.id}}}&dashboard_id={dashboard_id}',
             {"form_data": json.dumps(slc.viz.form_data)},
         )

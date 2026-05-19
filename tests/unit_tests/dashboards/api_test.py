@@ -27,7 +27,7 @@ def mock_dashboard() -> MagicMock:
     dash = MagicMock()
     dash.id = 1
     dash.slug = "test-slug"
-    dash.url = "/superset/dashboard/test-slug/"
+    dash.url = "/upesi/dashboard/test-slug/"
     dash.dashboard_title = "Test Dashboard"
     dash.thumbnail_url = "http://example.com/thumb.png"
     dash.published = True
