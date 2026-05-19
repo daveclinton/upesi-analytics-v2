@@ -299,13 +299,13 @@ test('should render the navigation', async () => {
 });
 
 test.each(['', '/myapp'])(
-  'should render the brand, including app_root "%s"',
+  'should render the configured app name in the brand, including app_root "%s"',
   async app_root => {
-    staticAssetsPrefixMock.mockReturnValue(app_root);
+    applicationRootMock.mockReturnValue(app_root);
     useSelectorMock.mockReturnValue({ roles: user.roles });
     const {
       data: {
-        brand: { alt, icon },
+        brand: { alt, path },
       },
     } = mockedProps;
     render(<Menu {...mockedProps} />, {
@@ -314,11 +314,34 @@ test.each(['', '/myapp'])(
       useRouter: true,
       useTheme: true,
     });
-    expect(await screen.findByAltText(alt)).toBeInTheDocument();
-    const image = screen.getByAltText(alt);
-    expect(image).toHaveAttribute('src', `${app_root}${icon}`);
+    expect(await screen.findByRole('img', { name: alt })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: alt })).toHaveAttribute(
+      'href',
+      `${app_root}${path}`,
+    );
   },
 );
+
+test('should render the theme app name in the brand when configured', async () => {
+  useThemeMock.mockReturnValue({
+    ...CoreTheme.supersetTheme,
+    brandAppName: 'Upesi Analytics',
+  });
+  useSelectorMock.mockReturnValue({ roles: user.roles });
+
+  render(<Menu {...mockedProps} />, {
+    useRedux: true,
+    useQueryParams: true,
+    useRouter: true,
+    useTheme: true,
+  });
+
+  expect(
+    await screen.findByRole('img', { name: 'Upesi Analytics' }),
+  ).toBeInTheDocument();
+  expect(screen.getByText('upesi')).toBeInTheDocument();
+  expect(screen.getByText('ANALYTICS')).toBeInTheDocument();
+});
 
 test('should render the environment tag', async () => {
   useSelectorMock.mockReturnValue({ roles: user.roles });

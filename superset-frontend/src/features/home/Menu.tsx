@@ -19,11 +19,10 @@
 import { useState, useEffect } from 'react';
 import { styled, css, useTheme } from '@apache-superset/core/theme';
 import { t } from '@apache-superset/core/translation';
-import { ensureStaticPrefix } from 'src/utils/assetUrl';
 import { ensureAppRoot } from 'src/utils/pathUtils';
 import { getUrlParam } from 'src/utils/urlUtils';
 import { MainNav, MenuItem } from '@superset-ui/core/components/Menu';
-import { Tooltip, Grid, Row, Col, Image } from '@superset-ui/core/components';
+import { Tooltip, Grid, Row, Col } from '@superset-ui/core/components';
 import { GenericLink } from 'src/components';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Icons } from '@superset-ui/core/components/Icons';
@@ -170,6 +169,23 @@ const StyledBrandLink = styled(Typography.Link)`
   `}
 `;
 
+const StyledLogo = styled.svg`
+  ${({ theme }) => css`
+    color: ${theme.colorText};
+    display: block;
+    height: ${theme.sizeUnit * 11}px;
+    width: ${theme.sizeUnit * 25}px;
+
+    .logo-stroke {
+      stroke: currentColor;
+    }
+
+    .logo-fill {
+      fill: currentColor;
+    }
+  `}
+`;
+
 const StyledRow = styled(Row)`
   height: 100%;
 `;
@@ -182,11 +198,15 @@ const StyledCol = styled(Col)`
   `}
 `;
 
-const StyledImage = styled(Image)`
-  object-fit: contain;
-`;
-
 const { useBreakpoint } = Grid;
+
+const getBrandLogoText = (appName: string) => {
+  const [primary, ...rest] = appName.trim().split(/\s+/);
+  return {
+    primary: primary || appName,
+    secondary: rest.join(' '),
+  };
+};
 
 export function Menu({
   data: {
@@ -290,17 +310,73 @@ export function Menu({
     };
   };
   const renderBrand = () => {
+    const appName = theme.brandAppName || brand.alt;
+    const { primary, secondary } = getBrandLogoText(appName);
+    const logo = (
+      <StyledLogo
+        viewBox="0 0 500 220"
+        role="img"
+        aria-label={appName}
+        focusable="false"
+      >
+        <title>{appName}</title>
+        <rect
+          x="10"
+          y="10"
+          width="480"
+          height="200"
+          rx="5"
+          ry="5"
+          fill="none"
+          className="logo-stroke"
+          strokeWidth="3"
+        />
+        <text
+          x="250"
+          y="102"
+          fontFamily="Georgia, 'Times New Roman', serif"
+          fontSize="62"
+          fontWeight="400"
+          letterSpacing="4"
+          className="logo-fill"
+          textAnchor="middle"
+          dominantBaseline="middle"
+        >
+          {primary.toLowerCase()}
+        </text>
+        {secondary && (
+          <>
+            <line
+              x1="50"
+              y1="128"
+              x2="450"
+              y2="128"
+              className="logo-stroke"
+              strokeWidth="1"
+            />
+            <text
+              x="250"
+              y="162"
+              fontFamily="Georgia, 'Times New Roman', serif"
+              fontSize="17"
+              fontWeight="400"
+              letterSpacing="8"
+              className="logo-fill"
+              textAnchor="middle"
+              dominantBaseline="middle"
+            >
+              {secondary.toUpperCase()}
+            </text>
+          </>
+        )}
+      </StyledLogo>
+    );
     let link;
-    if (theme.brandLogoUrl) {
+    if (theme.brandLogoHref) {
       link = (
         <StyledBrandWrapper margin={theme.brandLogoMargin}>
           <StyledBrandLink href={ensureAppRoot(theme.brandLogoHref)}>
-            <StyledImage
-              preview={false}
-              src={ensureStaticPrefix(theme.brandLogoUrl)}
-              alt={theme.brandLogoAlt || 'Apache Superset'}
-              height={theme.brandLogoHeight}
-            />
+            {logo}
           </StyledBrandLink>
         </StyledBrandWrapper>
       );
@@ -310,11 +386,7 @@ export function Menu({
       // Kept as is for backwards compatibility with the old theme system / superset_config.py
       link = (
         <GenericLink className="navbar-brand" to={brand.path}>
-          <StyledImage
-            preview={false}
-            src={ensureStaticPrefix(brand.icon)}
-            alt={brand.alt}
-          />
+          {logo}
         </GenericLink>
       );
     } else {
@@ -324,11 +396,7 @@ export function Menu({
           href={ensureAppRoot(brand.path)}
           tabIndex={-1}
         >
-          <StyledImage
-            preview={false}
-            src={ensureStaticPrefix(brand.icon)}
-            alt={brand.alt}
-          />
+          {logo}
         </Typography.Link>
       );
     }
