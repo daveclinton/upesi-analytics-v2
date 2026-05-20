@@ -33,6 +33,7 @@ from superset.ai.prompts import (
 from superset.ai.providers import get_ai_provider
 from superset.ai.schema_introspector import (
     get_schema_metadata,
+    get_schema_summary,
     schema_metadata_to_prompt,
 )
 from superset.ai.schemas import (
@@ -82,6 +83,29 @@ class AiRestApi(BaseSupersetApi):
         args = kwargs["rison"]
         metadata = get_schema_metadata(args["database_id"], args.get("schema"))
         return self.response(200, result=metadata)
+
+    @expose("/schema/summary", methods=("GET",))
+    @protect()
+    @safe
+    @statsd_metrics
+    @permission_name("read")
+    @validate_feature_flags(["UPESI_AI_ASSISTANT"])
+    @event_logger.log_this_with_context(
+        action=lambda self, *args, **kwargs: (
+            f"{self.__class__.__name__}.schema_summary"
+        ),
+        log_to_statsd=False,
+    )
+    @rison(ai_schema_query_schema)
+    def schema_summary_endpoint(self, **kwargs: Any) -> Any:
+        """Return rich schema summary with relationships and suggestions."""
+        args = kwargs["rison"]
+        try:
+            summary = get_schema_summary(args["database_id"], args.get("schema"))
+            return self.response(200, result=summary)
+        except Exception as ex:
+            logger.exception("Failed to generate schema summary")
+            return self.response(500, message=str(ex))
 
     @expose("/validate-sql", methods=("POST",))
     @protect()
