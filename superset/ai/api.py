@@ -18,9 +18,11 @@ from __future__ import annotations
 
 import logging
 import re
+from time import time
 from typing import Any
+from uuid import uuid4
 
-from flask import request
+from flask import current_app, jsonify, request
 from flask_appbuilder.api import expose, permission_name, protect, rison, safe
 from marshmallow import ValidationError
 
@@ -35,6 +37,7 @@ from superset.ai.schema_introspector import (
 )
 from superset.ai.schemas import (
     ai_schema_query_schema,
+    AiChatCompletionsSchema,
     AiChatSchema,
     AiValidateSqlSchema,
 )
@@ -56,7 +59,7 @@ class AiRestApi(BaseSupersetApi):
     """REST API for the Upesi AI assistant."""
 
     allow_browser_login = True
-    class_permission_name = "Ai"
+    class_permission_name = "SQLLab"
     resource_name = "ai"
     openapi_spec_tag = "AI"
     apispec_parameter_schemas = {
@@ -84,7 +87,7 @@ class AiRestApi(BaseSupersetApi):
     @protect()
     @safe
     @statsd_metrics
-    @permission_name("write")
+    @permission_name("read")
     @validate_feature_flags(["UPESI_AI_ASSISTANT"])
     @requires_json
     @event_logger.log_this_with_context(
@@ -107,7 +110,7 @@ class AiRestApi(BaseSupersetApi):
     @protect()
     @safe
     @statsd_metrics
-    @permission_name("write")
+    @permission_name("read")
     @validate_feature_flags(["UPESI_AI_ASSISTANT"])
     @requires_json
     @event_logger.log_this_with_context(
@@ -149,8 +152,118 @@ class AiRestApi(BaseSupersetApi):
             result={"answer": answer, "sql": sql, "warnings": warnings},
         )
 
+    @expose("/chat/completions", methods=("POST",))
+    @protect()
+    @safe
+    @statsd_metrics
+    @permission_name("read")
+    @validate_feature_flags(["UPESI_AI_ASSISTANT"])
+    @requires_json
+    @event_logger.log_this_with_context(
+        action=lambda self, *args, **kwargs: (
+            f"{self.__class__.__name__}.chat_completions"
+        ),
+        log_to_statsd=False,
+    )
+    def chat_completions(self) -> Any:
+        """Generate an OpenAI-compatible chat completion for Ant Design X."""
+        try:
+            payload = AiChatCompletionsSchema().load(request.json)
+        except ValidationError as ex:
+            return self.response(400, message=ex.normalized_messages())
+
+        question = _latest_user_message(payload["messages"])
+        if not question:
+            return self.response(400, message="A user message is required.")
+
+        metadata = get_schema_metadata(payload["database_id"], payload.get("schema"))
+        user_prompt = build_sql_assistant_prompt(
+            question=question,
+            schema_context=schema_metadata_to_prompt(metadata),
+        )
+
+        try:
+            answer = get_ai_provider().complete(
+                system_prompt=SQL_ASSISTANT_SYSTEM_PROMPT,
+                user_prompt=user_prompt,
+            )
+        except Exception as ex:  # pylint: disable=broad-except
+            logger.exception("AI chat completion request failed")
+            return self.response(502, message=str(ex))
+
+        if sql := _extract_sql(answer):
+            valid, reason = validate_read_only_sql(sql)
+            if not valid:
+                answer = (
+                    f"{answer}\n\nWarning: "
+                    f"{reason or 'Generated SQL failed validation.'}"
+                )
+
+        return jsonify(
+            {
+                "id": f"chatcmpl-{uuid4().hex}",
+                "object": "chat.completion",
+                "created": int(time()),
+                "model": payload.get("model") or current_app.config["AI_MODEL"],
+                "choices": [
+                    {
+                        "index": 0,
+                        "message": {
+                            "role": "assistant",
+                            "content": answer,
+                            "reasoning_content": None,
+                            "refusal": None,
+                            "annotations": [],
+                        },
+                        "logprobs": None,
+                        "finish_reason": "stop",
+                    },
+                ],
+                "service_tier": None,
+                "system_fingerprint": None,
+                "usage": {
+                    "completion_tokens": 0,
+                    "prompt_tokens": 0,
+                    "total_tokens": 0,
+                    "completion_tokens_details": {
+                        "reasoning_tokens": 0,
+                        "audio_tokens": 0,
+                        "accepted_prediction_tokens": 0,
+                        "rejected_prediction_tokens": 0,
+                    },
+                    "prompt_tokens_details": {
+                        "cached_tokens": 0,
+                        "audio_tokens": 0,
+                    },
+                },
+            }
+        )
+
 
 def _extract_sql(answer: str) -> str | None:
     if match := SQL_BLOCK_RE.search(answer):
         return match.group(1).strip()
+    return None
+
+
+def _latest_user_message(messages: list[dict[str, Any]]) -> str | None:
+    for message in reversed(messages):
+        if message.get("role") == "user":
+            return _message_content_to_text(message.get("content"))
+    return None
+
+
+def _message_content_to_text(content: Any) -> str | None:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, dict):
+        text = content.get("text")
+        return text if isinstance(text, str) else None
+    if isinstance(content, list):
+        parts = [
+            item.get("text")
+            for item in content
+            if isinstance(item, dict) and isinstance(item.get("text"), str)
+        ]
+        return "\n".join(parts) if parts else None
     return None

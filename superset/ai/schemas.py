@@ -14,7 +14,7 @@
 # KIND, either express or implied.  See the License for the
 # specific language governing permissions and limitations
 # under the License.
-from marshmallow import fields, Schema
+from marshmallow import fields, INCLUDE, Schema
 from marshmallow.validate import Length, Range
 
 ai_schema_query_schema = {
@@ -34,6 +34,19 @@ class AiChatSchema(Schema):
     schema = fields.String(allow_none=True)
     question = fields.String(required=True, validate=Length(min=1, max=4000))
     history = fields.List(fields.Dict(), load_default=list)
+
+
+class AiChatCompletionsSchema(Schema):
+    """OpenAI-compatible request body for SQL assistant chat."""
+
+    database_id = fields.Integer(required=True, validate=Range(min=1))
+    schema = fields.String(allow_none=True)
+    messages = fields.List(fields.Dict(), required=True)
+    model = fields.String(load_default=None, allow_none=True)
+    stream = fields.Boolean(load_default=False)
+
+    class Meta:
+        unknown = INCLUDE
 
 
 class AiValidateSqlSchema(Schema):

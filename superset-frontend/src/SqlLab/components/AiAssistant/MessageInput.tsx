@@ -19,32 +19,35 @@
 import { useState } from 'react';
 import { t } from '@apache-superset/core/translation';
 import { styled } from '@apache-superset/core/theme';
-import { Button, Input } from '@superset-ui/core/components';
-import { Icons } from '@superset-ui/core/components/Icons';
+import { AiSender } from 'src/components/Ai';
 
 type MessageInputProps = {
   disabled?: boolean;
   loading?: boolean;
+  onCancel: () => void;
   onSend: (message: string) => void;
 };
 
-const InputRow = styled.div`
-  display: flex;
-  gap: ${({ theme }) => theme.sizeUnit * 2}px;
-  align-items: flex-end;
+const SenderWrapper = styled.div`
+  width: 100%;
+  box-sizing: border-box;
+
+  .ant-sender {
+    width: 100%;
+  }
 `;
 
 export default function MessageInput({
   disabled,
   loading,
+  onCancel,
   onSend,
 }: MessageInputProps) {
   const [message, setMessage] = useState('');
-  const canSend = message.trim().length > 0 && !disabled && !loading;
 
-  const send = () => {
-    const trimmed = message.trim();
-    if (!trimmed || !canSend) {
+  const send = (nextMessage: string) => {
+    const trimmed = nextMessage.trim();
+    if (!trimmed || disabled || loading) {
       return;
     }
     onSend(trimmed);
@@ -52,29 +55,18 @@ export default function MessageInput({
   };
 
   return (
-    <InputRow>
-      <Input.TextArea
-        aria-label={t('Ask Upesi AI')}
+    <SenderWrapper>
+      <AiSender
         autoSize={{ minRows: 2, maxRows: 5 }}
-        disabled={disabled || loading}
-        onChange={event => setMessage(event.target.value)}
-        onPressEnter={event => {
-          if (!event.shiftKey) {
-            event.preventDefault();
-            send();
-          }
-        }}
+        disabled={disabled}
+        loading={loading}
+        onCancel={onCancel}
+        onChange={setMessage}
+        onSubmit={send}
         placeholder={t('Ask for a SQL query')}
+        submitType="enter"
         value={message}
       />
-      <Button
-        aria-label={t('Send')}
-        disabled={!canSend}
-        icon={<Icons.RightOutlined iconSize="m" />}
-        loading={loading}
-        onClick={send}
-        type="primary"
-      />
-    </InputRow>
+    </SenderWrapper>
   );
 }

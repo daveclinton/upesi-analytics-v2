@@ -18,19 +18,11 @@
  */
 import { t } from '@apache-superset/core/translation';
 import { css, styled } from '@apache-superset/core/theme';
+import { Button, SafeMarkdown, Tooltip } from '@superset-ui/core/components';
+import { Icons } from '@superset-ui/core/components/Icons';
+import { AiBubbleList, type BubbleListProps } from 'src/components/Ai';
 import type { AiMessage } from './types';
 import SqlSuggestion from './SqlSuggestion';
-
-const Message = styled.div<{ role: AiMessage['role'] }>`
-  ${({ role, theme }) => css`
-    padding: ${theme.sizeUnit * 2}px;
-    border: 1px solid ${theme.colorBorderSecondary};
-    border-radius: ${theme.borderRadius}px;
-    background: ${role === 'assistant'
-      ? theme.colorBgContainer
-      : theme.colorFillTertiary};
-  `}
-`;
 
 const MessageLabel = styled.div`
   ${({ theme }) => css`
@@ -46,14 +38,24 @@ const MessageContent = styled.div`
   word-break: break-word;
 `;
 
+const BubbleContent = styled.div`
+  max-width: 100%;
+`;
+
 const EmptyMessage = styled.div`
+  width: 100%;
   color: ${({ theme }) => theme.colorTextSecondary};
 `;
 
 const MessageStack = styled.div`
   display: flex;
+  width: 100%;
   flex-direction: column;
   gap: ${({ theme }) => theme.sizeUnit * 2}px;
+
+  .ant-bubble-list {
+    width: 100%;
+  }
 `;
 
 const WarningMessage = styled.div`
@@ -65,15 +67,73 @@ type MessageListProps = {
   messages: AiMessage[];
   onCopySql: (sql: string) => void;
   onInsertSql: (sql: string) => void;
+  onRetry: (messageId: string) => void;
   onValidateSql: (sql: string) => void;
+};
+
+const roles: BubbleListProps['roles'] = {
+  assistant: {
+    placement: 'start',
+    shape: 'corner',
+    variant: 'outlined',
+  },
+  user: {
+    placement: 'end',
+    shape: 'corner',
+    variant: 'filled',
+  },
 };
 
 export default function MessageList({
   messages,
   onCopySql,
   onInsertSql,
+  onRetry,
   onValidateSql,
 }: MessageListProps) {
+  const items = messages.map(message => ({
+    key: message.id,
+    role: message.role,
+    loading: message.status === 'loading' || message.status === 'updating',
+    content: (
+      <BubbleContent>
+        <MessageLabel>
+          {message.role === 'assistant' ? t('Upesi AI') : t('You')}
+        </MessageLabel>
+        <MessageContent>
+          {message.role === 'assistant' ? (
+            <SafeMarkdown source={message.content} />
+          ) : (
+            message.content
+          )}
+        </MessageContent>
+        {message.sql && (
+          <SqlSuggestion
+            onCopy={onCopySql}
+            onInsert={onInsertSql}
+            onValidate={onValidateSql}
+            sql={message.sql}
+          />
+        )}
+        {message.warnings?.map(warning => (
+          <WarningMessage key={warning}>{warning}</WarningMessage>
+        ))}
+      </BubbleContent>
+    ),
+    footer:
+      message.role === 'assistant' ? (
+        <Tooltip title={t('Retry')}>
+          <Button
+            buttonSize="small"
+            buttonStyle="link"
+            onClick={() => onRetry(message.id)}
+          >
+            <Icons.SyncOutlined iconSize="s" />
+          </Button>
+        </Tooltip>
+      ) : undefined,
+  }));
+
   if (messages.length === 0) {
     return (
       <EmptyMessage>
@@ -84,25 +144,7 @@ export default function MessageList({
 
   return (
     <MessageStack>
-      {messages.map(message => (
-        <Message key={message.id} role={message.role}>
-          <MessageLabel>
-            {message.role === 'assistant' ? t('Upesi AI') : t('You')}
-          </MessageLabel>
-          <MessageContent>{message.content}</MessageContent>
-          {message.sql && (
-            <SqlSuggestion
-              onCopy={onCopySql}
-              onInsert={onInsertSql}
-              onValidate={onValidateSql}
-              sql={message.sql}
-            />
-          )}
-          {message.warnings?.map(warning => (
-            <WarningMessage key={warning}>{warning}</WarningMessage>
-          ))}
-        </Message>
-      ))}
+      <AiBubbleList items={items} roles={roles} />
     </MessageStack>
   );
 }

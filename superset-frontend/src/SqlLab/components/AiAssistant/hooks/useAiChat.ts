@@ -16,11 +16,25 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { t } from '@apache-superset/core/translation';
 import { getClientErrorObject, SupersetClient } from '@superset-ui/core';
-import type { AiChatResponse, AiMessage } from '../types';
+import {
+  OpenAIChatProvider,
+  XRequest,
+  useAiXChat,
+  type XModelMessage,
+  type XModelParams,
+  type XModelResponse,
+  type XRequestOptions,
+} from 'src/components/Ai';
+import type { AiMessage, AiMessageRole } from '../types';
 import type { AiSqlLabContext } from './useSqlLabContext';
+
+type AiChatRequest = XModelParams & {
+  database_id: number;
+  schema?: string;
+};
 
 type ValidateSqlResponse = {
   valid: boolean;
@@ -28,15 +42,6 @@ type ValidateSqlResponse = {
 };
 
 const SQL_BLOCK_REGEX = /```sql\s*([\s\S]*?)```/i;
-
-const createMessageId = () =>
-  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
-
-const isAiChatResponse = (value: unknown): value is AiChatResponse =>
-  typeof value === 'object' &&
-  value !== null &&
-  'answer' in value &&
-  typeof (value as AiChatResponse).answer === 'string';
 
 const isValidateSqlResponse = (value: unknown): value is ValidateSqlResponse =>
   typeof value === 'object' &&
@@ -47,64 +52,115 @@ const isValidateSqlResponse = (value: unknown): value is ValidateSqlResponse =>
 const extractSqlBlock = (content: string) =>
   SQL_BLOCK_REGEX.exec(content)?.[1]?.trim();
 
+const contentToString = (content: XModelMessage['content']) =>
+  typeof content === 'string' ? content : content.text;
+
+const toAiRole = (role: string): AiMessageRole =>
+  role === 'user' ? 'user' : 'assistant';
+
+const supersetFetch = async (
+  baseURL: Parameters<typeof fetch>[0],
+  options: XRequestOptions<AiChatRequest, XModelResponse>,
+) => {
+  const headers = new Headers(options.headers);
+  const csrfToken = await SupersetClient.getCSRFToken();
+  if (csrfToken) {
+    headers.set('X-CSRFToken', csrfToken);
+  }
+  return fetch(baseURL, {
+    ...options,
+    credentials: 'same-origin',
+    headers,
+  });
+};
+
 export default function useAiChat(context: AiSqlLabContext) {
-  const [messages, setMessages] = useState<AiMessage[]>([]);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [validationMessage, setValidationMessage] = useState<string | null>(
     null,
   );
 
+  const provider = useMemo(
+    () =>
+      new OpenAIChatProvider<XModelMessage, AiChatRequest, XModelResponse>({
+        request: XRequest<AiChatRequest, XModelResponse, XModelMessage>(
+          '/api/v1/ai/chat/completions',
+          {
+            fetch: supersetFetch,
+            headers: { 'Content-Type': 'application/json' },
+            manual: true,
+          },
+        ),
+      }),
+    [],
+  );
+
+  const {
+    abort,
+    isRequesting,
+    messages: chatMessages,
+    onReload,
+    onRequest,
+  } = useAiXChat<XModelMessage, XModelMessage, AiChatRequest, XModelResponse>({
+    provider,
+    requestPlaceholder: () => ({
+      role: 'assistant',
+      content: t('Please wait...'),
+    }),
+    requestFallback: (_requestParams, { error: requestError }) => ({
+      role: 'assistant',
+      content: requestError.message || t('Upesi AI request failed.'),
+    }),
+  });
+
+  const messages = useMemo<AiMessage[]>(
+    () =>
+      chatMessages.map(({ id, message, status }) => {
+        const role = toAiRole(message.role);
+        const content = contentToString(message.content);
+        return {
+          id: String(id),
+          role,
+          content,
+          status,
+          sql: role === 'assistant' ? extractSqlBlock(content) : undefined,
+          warnings:
+            status === 'error' ? [t('Upesi AI request failed.')] : undefined,
+        };
+      }),
+    [chatMessages],
+  );
+
   const sendMessage = useCallback(
-    async (question: string) => {
+    (question: string) => {
       if (!context.databaseId) {
         setError(t('Select a database before asking Upesi AI.'));
         return;
       }
 
-      const userMessage: AiMessage = {
-        id: createMessageId(),
-        role: 'user',
-        content: question,
-      };
-      setMessages(currentMessages => [...currentMessages, userMessage]);
-      setLoading(true);
       setError(null);
       setValidationMessage(null);
-
-      try {
-        const { json } = await SupersetClient.post({
-          endpoint: '/api/v1/ai/chat',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            database_id: context.databaseId,
-            schema: context.schema,
-            question,
-            history: messages.map(({ role, content }) => ({ role, content })),
-          }),
-        });
-        const { result } = json as { result: unknown };
-        if (!isAiChatResponse(result)) {
-          throw new Error(t('Upesi AI returned an unexpected response.'));
-        }
-
-        const sql = result.sql || extractSqlBlock(result.answer);
-        const assistantMessage: AiMessage = {
-          id: createMessageId(),
-          role: 'assistant',
-          content: result.answer,
-          sql: sql ?? undefined,
-          warnings: result.warnings,
-        };
-        setMessages(currentMessages => [...currentMessages, assistantMessage]);
-      } catch (response) {
-        const clientError = await getClientErrorObject(response);
-        setError(clientError.message || t('Upesi AI request failed.'));
-      } finally {
-        setLoading(false);
-      }
+      onRequest({
+        database_id: context.databaseId,
+        schema: context.schema,
+        messages: [{ role: 'user', content: question }],
+      });
     },
-    [context.databaseId, context.schema, messages],
+    [context.databaseId, context.schema, onRequest],
+  );
+
+  const retryMessage = useCallback(
+    (messageId: string) => {
+      if (!context.databaseId) {
+        setError(t('Select a database before asking Upesi AI.'));
+        return;
+      }
+      onReload(messageId, {
+        database_id: context.databaseId,
+        schema: context.schema,
+      });
+    },
+    [context.databaseId, context.schema, onReload],
   );
 
   const validateSql = useCallback(async (sql: string) => {
@@ -131,9 +187,11 @@ export default function useAiChat(context: AiSqlLabContext) {
   }, []);
 
   return {
+    abort,
     error,
-    loading,
+    loading: isRequesting,
     messages,
+    retryMessage,
     sendMessage,
     validateSql,
     validationMessage,
