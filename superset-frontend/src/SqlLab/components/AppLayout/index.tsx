@@ -20,7 +20,11 @@ import { useSelector } from 'react-redux';
 import { noop } from 'lodash';
 import type { SqlLabRootState } from 'src/SqlLab/types';
 import { css, styled } from '@apache-superset/core/theme';
-import { useComponentDidUpdate } from '@superset-ui/core';
+import {
+  FeatureFlag,
+  isFeatureEnabled,
+  useComponentDidUpdate,
+} from '@superset-ui/core';
 import { Grid } from '@superset-ui/core/components';
 import { views } from 'src/core';
 import { Splitter } from 'src/components/Splitter';
@@ -33,6 +37,7 @@ import {
 import { ViewLocations } from 'src/SqlLab/contributions';
 import ViewListExtension from 'src/components/ViewListExtension';
 
+import AiAssistant from '../AiAssistant';
 import SqlEditorLeftBar from '../SqlEditorLeftBar';
 import StatusBar from '../StatusBar';
 
@@ -89,7 +94,7 @@ const AppLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
     }
   }, [md]);
   const onSidebarChange = (sizes: number[]) => {
-    const [updatedWidth, _, possibleRightWidth] = sizes;
+    const [updatedWidth, , possibleRightWidth] = sizes;
     setLeftWidth(updatedWidth);
 
     if (typeof possibleRightWidth === 'number') {
@@ -97,6 +102,8 @@ const AppLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
     }
   };
   const viewItems = views.getViews(ViewLocations.sqllab.rightSidebar) || [];
+  const showAiAssistant = isFeatureEnabled(FeatureFlag.UpesiAiAssistant);
+  const hasRightPanel = viewItems.length > 0 || showAiAssistant;
 
   return (
     <StyledContainer>
@@ -125,7 +132,7 @@ const AppLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
           </StyledSidebar>
         </Splitter.Panel>
         <Splitter.Panel className="sqllab-body">{children}</Splitter.Panel>
-        {viewItems.length > 0 && (
+        {hasRightPanel && (
           <Splitter.Panel
             collapsible={{
               start: true,
@@ -136,7 +143,10 @@ const AppLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
             min={SQL_EDITOR_RIGHTBAR_WIDTH}
           >
             <ContentWrapper>
-              <ViewListExtension viewId={ViewLocations.sqllab.rightSidebar} />
+              {showAiAssistant && <AiAssistant />}
+              {viewItems.length > 0 && (
+                <ViewListExtension viewId={ViewLocations.sqllab.rightSidebar} />
+              )}
             </ContentWrapper>
           </Splitter.Panel>
         )}

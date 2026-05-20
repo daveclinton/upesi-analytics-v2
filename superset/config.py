@@ -582,6 +582,9 @@ DEFAULT_FEATURE_FLAGS: dict[str, bool] = {
     # Enable Superset extensions for custom functionality without modifying core
     # @lifecycle: development
     "ENABLE_EXTENSIONS": False,
+    # Enables the Upesi AI assistant for SQL Lab workflows.
+    # @lifecycle: development
+    "UPESI_AI_ASSISTANT": False,
     # Enable Matrixify feature for matrix-style chart layouts
     # @lifecycle: development
     "MATRIXIFY": False,
@@ -855,6 +858,18 @@ USER_AGENT_FUNC: Callable[[Database, utils.QuerySource | None], str] | None = No
 
 # This is merely a default.
 FEATURE_FLAGS: dict[str, bool] = {}
+
+# ------------------------------
+# Upesi AI assistant
+# ------------------------------
+AI_PROVIDER = "openai"
+AI_MODEL = "gpt-4.1-mini"
+AI_ENABLE_WEB_RESEARCH = False
+AI_ENABLE_SCHEMA_CACHE = True
+AI_MAX_SCHEMA_TABLES = 50
+AI_MAX_COLUMNS_PER_TABLE = 80
+AI_SCHEMA_SAMPLE_VALUES_ENABLED = False
+AI_REQUEST_TIMEOUT_SECONDS = 60
 
 # A function that receives a dict of all feature flags
 # (DEFAULT_FEATURE_FLAGS merged with FEATURE_FLAGS)
