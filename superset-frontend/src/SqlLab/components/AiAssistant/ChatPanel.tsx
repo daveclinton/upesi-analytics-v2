@@ -28,8 +28,11 @@ const PanelBody = styled.div`
   ${({ theme }) => css`
     display: flex;
     flex: 1;
+    width: 100%;
     min-height: 0;
+    box-sizing: border-box;
     flex-direction: column;
+    align-items: stretch;
     gap: ${theme.sizeUnit * 3}px;
     padding: ${theme.sizeUnit * 3}px;
   `}
@@ -37,6 +40,7 @@ const PanelBody = styled.div`
 
 const ScrollArea = styled.div`
   flex: 1;
+  width: 100%;
   min-height: 0;
   overflow: auto;
 `;
@@ -66,9 +70,11 @@ export default function ChatPanel({
   onInsertSql,
 }: ChatPanelProps) {
   const {
+    abort,
     error,
     loading,
     messages,
+    retryMessage,
     sendMessage,
     validateSql,
     validationMessage,
@@ -84,12 +90,14 @@ export default function ChatPanel({
           messages={messages}
           onCopySql={onCopySql}
           onInsertSql={onInsertSql}
+          onRetry={retryMessage}
           onValidateSql={validateSql}
         />
       </ScrollArea>
       <MessageInput
         disabled={!context.databaseId}
         loading={loading}
+        onCancel={abort}
         onSend={sendMessage}
       />
       {!context.databaseId && (

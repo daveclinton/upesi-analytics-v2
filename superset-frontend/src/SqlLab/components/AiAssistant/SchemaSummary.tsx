@@ -26,6 +26,8 @@ type SchemaSummaryProps = {
 
 const Summary = styled.div`
   display: flex;
+  width: 100%;
+  box-sizing: border-box;
   flex-direction: column;
   gap: ${({ theme }) => theme.sizeUnit / 2}px;
   padding: ${({ theme }) => theme.sizeUnit * 2}px;

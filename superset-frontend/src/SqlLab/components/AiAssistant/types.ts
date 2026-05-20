@@ -17,17 +17,19 @@
  * under the License.
  */
 export type AiMessageRole = 'user' | 'assistant';
+export type AiMessageStatus =
+  | 'abort'
+  | 'error'
+  | 'loading'
+  | 'local'
+  | 'success'
+  | 'updating';
 
 export type AiMessage = {
   id: string;
   role: AiMessageRole;
   content: string;
+  status: AiMessageStatus;
   sql?: string;
-  warnings?: string[];
-};
-
-export type AiChatResponse = {
-  answer: string;
-  sql?: string | null;
   warnings?: string[];
 };

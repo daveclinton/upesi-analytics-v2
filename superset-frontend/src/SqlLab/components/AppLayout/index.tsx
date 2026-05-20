@@ -45,6 +45,7 @@ const StyledContainer = styled.div`
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-height: 0;
 
   & .ant-splitter-panel:not(.sqllab-body):not(.queryPane) {
     background-color: ${({ theme }) => theme.colorBgBase};
@@ -66,8 +67,11 @@ const StyledSidebar = styled.div`
 `;
 
 const ContentWrapper = styled.div`
+  display: flex;
   flex: 1;
-  overflow: auto;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
 `;
 
 const AppLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
@@ -110,6 +114,8 @@ const AppLayout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
       <Splitter
         css={css`
           flex: 1;
+          height: 100%;
+          min-height: 0;
         `}
         lazy
         onResizeEnd={onSidebarChange}
